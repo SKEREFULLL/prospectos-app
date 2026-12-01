@@ -179,8 +179,10 @@ const fmt = p=>{ if(!p) return ""; const m=String(p).match(/^54(9?)(\d{2,4})(\d{
   const h = location.hash.match(/^#c=(.+)$/);
   if(h){ store.set("conexion", decodeURIComponent(h[1])); history.replaceState(null,"",location.pathname); }
 })();
+// La URL de la planilla es fija. La clave se escribe una vez y queda guardada en el dispositivo.
+const API_URL = "https://script.google.com/macros/s/AKfycbwk03d3QumKCugPbk8M8pr6JIgVh_HXEJnsowCpWx5mYbbeOXcY5tSoP1YgIO6qafHX/exec";
 let API=null, KEY=null;
-function loadConn(){ const c=store.get("conexion"); if(!c||!c.includes("|")) return false; [API,KEY]=c.split("|"); return true; }
+function loadConn(){ const c=store.get("conexion"); if(!c||!c.includes("|")) return false; KEY=c.split("|")[1]; if(!KEY) return false; API=API_URL; return true; }
 
 let leads = [], msg = DEFAULT_MSG, tab = ["hoy","cont","seg"].includes(store.get("filtro")) ? store.get("filtro") : "hoy", open = null, loading = true, error = "", query = "";
 // Check de "le escribí" en Por contactar: queda en el celular hasta que lo pasás a Seguimiento.
@@ -343,22 +345,28 @@ function toast(text, onUndo){
 }
 
 function renderSetup(){
+  const mala = error==="clave";
   document.getElementById("app").innerHTML = `<div class="setup">
     <h1>Prospectos</h1>
-    <p style="color:var(--soft);margin:0">Pegá el link de conexión que te pasó Claude. Se guarda en el celular y no lo tenés que poner de nuevo.</p>
-    <input id="connIn" type="url" placeholder="Link de conexión" autocomplete="off">
-    <button class="choice primary" id="connBtn" type="button">Conectar</button>
+    <p style="color:var(--soft);margin:0">${mala?"La clave no es correcta. Escribila de nuevo.":"Escribí la clave. Se guarda en este dispositivo y no la tenés que poner de nuevo."}</p>
+    <input id="connIn" type="password" placeholder="Clave" autocomplete="current-password" autocapitalize="off" spellcheck="false">
+    <button class="choice primary" id="connBtn" type="button">Entrar</button>
   </div>`;
-  document.getElementById("connBtn").onclick=()=>{
-    let v=document.getElementById("connIn").value.trim();
+  const inp=document.getElementById("connIn");
+  const entrar=()=>{
+    let v=inp.value.trim();
     const m=v.match(/#c=(.+)$/); if(m) v=decodeURIComponent(m[1]);
-    if(!v.includes("|")){ toast("Ese link no sirve. Copiá el link completo que te pasó Claude."); return; }
-    store.set("conexion", v); loadConn(); loading=true; render(); refresh();
+    if(v.includes("|")) v=v.split("|")[1];
+    if(!v){ toast("Escribí la clave."); return; }
+    store.set("conexion", API_URL+"|"+v); loadConn(); error=""; loading=true; render(); refresh();
   };
+  document.getElementById("connBtn").onclick=entrar;
+  inp.onkeydown=e=>{ if(e.key==="Enter") entrar(); };
+  inp.focus();
 }
 
 function render(){
-  if(!API){ renderSetup(); return; }
+  if(!API || error==="clave"){ API=null; renderSetup(); return; }
   const app=document.getElementById("app");
   if(!app.querySelector("header")){
     app.innerHTML = `<header>
