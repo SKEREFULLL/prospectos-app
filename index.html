@@ -31,13 +31,11 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var
 .top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
 h1{font-weight:700;font-size:28px;letter-spacing:-.02em;margin:0;line-height:1}
 .count{font-size:13px;color:var(--soft);font-variant-numeric:tabular-nums;text-align:right}
-.tabs{display:flex;gap:10px;justify-content:space-between;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line)}
+.tabs{display:flex;gap:22px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line)}
 .tabs::-webkit-scrollbar{display:none}
 .tab{flex:none;border:0;background:none;color:var(--soft);font:500 15px var(--font);padding:8px 0 10px;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;font-variant-numeric:tabular-nums}
 .tab[aria-pressed="true"]{color:var(--ink);border-bottom-color:var(--ink)}
-.tab small{font-size:12px;color:var(--soft);margin-left:3px}
-@media (max-width:440px){.tabs{gap:0}.tab{font-size:13.5px}.tab small{font-size:11px;margin-left:2px}}
-@media (max-width:370px){.tab{font-size:12.5px}.tab small{font-size:10.5px}}
+.tab small{font-size:12px;color:var(--soft);margin-left:4px}
 .list{display:grid;grid-template-columns:minmax(0,1fr)}
 .item{padding-block:18px;border-bottom:1px solid var(--line);display:grid;gap:14px}
 .row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
@@ -442,6 +440,7 @@ function render(){
   }
   const cnt = k=>leads.filter(l=>TABS.find(t=>t.k===k).test(l)).length;
   document.getElementById("tabs").innerHTML = TABS.map(t=>`<button class="tab" type="button" data-t="${t.k}" aria-pressed="${t.k===tab}">${t.label}<small>${cnt(t.k)}</small></button>`).join("");
+  document.querySelector(".tab[aria-pressed=\"true\"]")?.scrollIntoView({block:"nearest",inline:"nearest"});
   const list=document.getElementById("list");
   if(loading && !leads.length){ list.innerHTML=`<div class="empty"><b>Cargando la lista</b><span>Trayendo los talleres de tu planilla.</span></div>`; return; }
   if(error==="clave"){ list.innerHTML=`<div class="empty"><b>La conexión no es válida</b><span>Abrí de nuevo el link de conexión que te pasó Claude.</span></div>`; return; }
