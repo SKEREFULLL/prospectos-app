@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Prospectos</title>
-<meta name="theme-color" content="#FAFAF9" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0E0F11" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#0E0F11">
+<meta name="color-scheme" content="dark">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -13,14 +13,11 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap">
 <style>
 :root{
-  --bg:#FAFAF9; --surface:#FFFFFF; --ink:#111316; --soft:#6B7079; --faint:#ECEDEF; --line:#E4E5E8;
-  --wa:#17A34A; --ok:#17A34A; --warn:#D08A0E; --off:#A3A7AE;
-  --font:"Figtree",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
-  color-scheme:light;
-}
-@media (prefers-color-scheme: dark){:root{
   --bg:#0E0F11; --surface:#16181B; --ink:#F1F2F4; --soft:#8D929B; --faint:#202328; --line:#24272C;
-  --wa:#2BC466; --ok:#2BC466; --warn:#E9A93A; --off:#6A6F77; color-scheme:dark }}
+  --wa:#2BC466; --ok:#2BC466; --warn:#E9A93A; --off:#6A6F77;
+  --font:"Figtree",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  color-scheme:dark;
+}
 [hidden]{display:none!important}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0}
